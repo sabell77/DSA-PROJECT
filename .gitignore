@@ -1,0 +1,7 @@
+# Ignore compiled executables and object files
+*.exe
+*.o
+*.out
+
+# Ignore local VS Code configuration
+.vscode/
