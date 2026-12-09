@@ -1,12 +1,11 @@
 #include <iostream>
 #include <iomanip>
 #include <string>
+#include "Models.h"
 
 using namespace std;
 
 // Forward declarations from Models.cpp
-struct Order;
-struct OrderNode;
 double calculatePrice(string device, string priority, string quality);
 
 class OrderQueue {
