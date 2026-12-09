@@ -1,10 +1,15 @@
 #include <iostream>
-//#include"OrderManager.cpp"
+#include <limits>
+#include "Models.h"
+#include "OrderManager.h"
+#include "TransactionManager.h"
+#include "SearchView.h"
+#include "ReportSorting.h"
 
 using namespace std;
 
 // Menu options
-enum {
+enum MenuOptions{
 	EXIT = 0,
 	ADD,
 	SEARCH,
@@ -65,27 +70,29 @@ void menu() {
 			cout << "Error index, Please try again!" << endl;
 			break;
 		}
+		cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
 	} while (index != EXIT);
 }
 
 // Add order:
 void addOrder() {
-	cout << "Add order:" << endl;
+	cout << "=====Add order=====" << endl;
 }
 
 // Search order:
 void searchOrder() {
-	cout << "Search order:" << endl;
+	cout << "=====Search order=====" << endl;
 }
 
 // View Order:
 void viewOrder() {
-	cout << "View Order:" << endl;
+	cout << "=====View Order=====" << endl;
 }
 
 // Delete order:
 void deleteOrder() {
-	cout << "Delete order:" << endl;
+	cout << "=====Delete order=====" << endl;
 }
 
 //temporary test
