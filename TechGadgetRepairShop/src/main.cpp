@@ -1,10 +1,16 @@
 #include <iostream>
+#include <limits>
 //#include"OrderManager.cpp"
+#include "Models.h"
+#include "OrderManager.h"
+#include "TransactionManager.h"
+#include "SearchView.h"
+#include "ReportSorting.h"
 
 using namespace std;
 
 // Menu options
-enum {
+enum MenuOptions{
 	EXIT = 0,
 	ADD,
 	SEARCH,
@@ -65,6 +71,8 @@ void menu() {
 			cout << "Error index, Please try again!" << endl;
 			break;
 		}
+		cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
 	} while (index != EXIT);
 }
 
