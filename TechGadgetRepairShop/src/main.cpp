@@ -1,5 +1,6 @@
 #include <iostream>
 #include <limits>
+#include <string>
 #include "Models.h"
 #include "OrderManager.h"
 #include "TransactionManager.h"
@@ -14,15 +15,37 @@ enum MenuOptions{
 	ADD,
 	SEARCH,
 	VIEW,
+	EDIT,
+	FINALIZE,
 	DELETE
+};
+ //device type
+enum DeviceType{
+	LAPTOP = 1,
+	SMARTPHONE,
+	TABLET
+};
+ //servide priority
+enum ServicePriority{
+	STANDARD = 1,
+	EXPRESS, 
+	SAME_DAY
+};
+ //part quality
+enum PartQuality{
+	OEM = 1,
+	AFTERMARKET,
+	REFURBISHED
 };
 
 // function declarations 
 void menu();
-void addOrder();
+void addOrder(OrderQueue*);
 void searchOrder();
-void viewOrder();
-void deleteOrder();
+void viewOrder(OrderQueue*);
+void editOrder(OrderQueue*);
+void deleteOrder(OrderQueue*);
+void finalizeOrder(OrderQueue*);
 
 // Function definitions:
 
@@ -31,75 +54,232 @@ void menu() {
 	cout << "============================" << endl;
 	cout << "  Tech Gadget Repair Shop" << endl;
 	cout << "============================" << endl;
-	cout << "Choose your choice:" << endl;
 	cout << "1. Add order" << endl;
 	cout << "2. Search order" << endl;
-	cout << "3. View transactions" << endl;
-	cout << "4. Cancel order" << endl;
+	cout << "3. View order" << endl;
+	cout << "4. Edit order" << endl;
+	cout << "5. Cancel order" << endl;
+	cout << "6. Finalize order" << endl;
 	cout << "0. Exit" << endl;
+}
+
+// Add order:
+void addOrder(OrderQueue* rc) {
+	// Initial Order
+	Order order{};
+	cout << "======Add order======" << endl;
+	order.orderID = rc->getNextID();
+	cout << "Order ID: " << order.orderID << endl;
+	
+	 // Clear the leftover Enter key
+	cin.ignore(numeric_limits<streamsize>::max(), '\n');
+	cout << "Customer Name: ";
+	getline(cin, order.customerName);
+
+	 // Device Type
+	int dcType = 0;
+	do {
+		cout << endl << "Device Type: " << endl;
+		cout << "1.Laptop" << endl;
+		cout << "2.Smartphone" << endl;
+		cout << "3.Tablet" << endl;
+		cout << "Select your type: ";
+		cin >> dcType;
+		if (cin.fail() || dcType < 1 || dcType > 3){
+			cout << "Invalid input. Please enter 1, 2 or 3." << endl;
+			cin.clear();
+    		cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			dcType = 0;
+		}
+	} while (dcType < 1 || dcType > 3);
+	switch (dcType) {
+		case LAPTOP:
+			order.deviceType = "Laptop";
+			break;
+		case SMARTPHONE:
+			order.deviceType = "Smartphone";
+			break;
+		case TABLET:
+			order.deviceType = "Tablet";
+			break;
+	}
+	 // Clear the leftover Enter key
+	cin.ignore(numeric_limits<streamsize>::max(), '\n');
+	 //issue device
+	cout << endl << "Issue Device: ";
+	getline(cin, order.issueDesc);
+
+	 //servie priority
+	int service = 0;
+	do {
+		cout << endl << "Service Priority: " << endl;
+		cout << "1.Standard" << endl;
+		cout << "2.Express" << endl;
+		cout << "3.Same-Day" << endl;
+		cout << "Select your service priority: ";
+		cin >> service;
+		if (cin.fail() || service < 1 || service > 3){
+			cout << "Invalid input. Please enter 1, 2 or 3." << endl;
+			cin.clear();
+    		cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			service = 0;
+		}
+	} while (service < 1 || service > 3);
+	switch (service) {
+		case STANDARD:
+			order.servicePriority = "Standard";
+			break;
+		case EXPRESS:
+			order.servicePriority = "Express";
+			break;
+		case SAME_DAY:
+			order.servicePriority = "Same-Day";
+			break;
+	}
+
+	 //part quality
+	int qua = 0;
+	do {
+		cout << endl << "Part Quality:" << endl;
+		cout << "1.OEM" << endl;
+		cout << "2.Aftermarket" << endl;
+		cout << "3.Refurbished" << endl;
+		cout << "Select your part quality: ";
+		cin >> qua;
+		if (cin.fail() || qua < 1 || qua > 3){
+			cout << "Invalid input. Please enter 1, 2 or 3." << endl;
+			cin.clear();
+    		cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			qua = 0;
+		}
+	} while (qua < 1 || qua > 3);
+	switch (qua) {
+		case OEM:
+			order.partQuality = "OEM";
+			break;
+		case AFTERMARKET:
+			order.partQuality = "Aftermarket";
+			break;
+		case REFURBISHED:
+			order.partQuality = "Refurbished";
+			break;
+	}
+
+	 //estimated cost
+	order.estimatedCost = calculatePrice(
+   		order.deviceType,
+    	order.servicePriority,
+    	order.partQuality
+	);
+
+	 //status
+	order.status = "Pending";
+
+	//add to linked list
+	cout << endl << "Added successfully." << endl << endl;
+	rc->enqueue(order);
+}
+
+// Search order:
+void searchOrder() {
+	cout << "======Search order======" << endl;
+}
+
+// View Order:
+void viewOrder(OrderQueue* rc) {
+	cout << endl << "Order List:" << endl;
+	rc->displayAllOrders();
+	cout << endl;
+}
+
+// Edit Order:
+void editOrder(OrderQueue* rc){
+	cout << "======Edit order======" << endl;
+	int id = 0;
+    do {
+        cout << "Order ID: ";
+        if (!(cin >> id)) {
+            cout << "Invalid input. Please enter a number." << endl;
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            id = 0;
+        }
+        else if (id <= 0) {
+            cout << "Invalid Order ID. Please enter a positive number." << endl;
+        }
+    } while (id <= 0);
+	rc->editOrder(id);
+}
+
+// Delete order:
+void deleteOrder(OrderQueue* rc) {
+	cout << "======Delete order======" << endl;
+	int id = 0;
+    do {
+        cout << "Order ID: ";
+        if (!(cin >> id)) {
+            cout << "Invalid input. Please enter a number." << endl;
+
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            id = 0;
+        }
+        else if (id <= 0) {
+            cout << "Invalid Order ID. Please enter a positive number." << endl;
+        }
+    } while (id <= 0);
+	rc->cancelOrder(id);
+}
+
+// Finalize order:
+void finalizeOrder(OrderQueue* rc){
+	cout << "======Finalize order======" << endl;
+}
+
+int main() {
+	OrderQueue records;
 	int index = 1;
 	do {
+		menu();
+		cout << "Choose your choice:" << endl;
 		cout << "-> ";
 		cin >> index;
 		// check index to avoid special characters and alphabet 
 		if (cin.fail()) {
 			cout << "Invalid input. Please enter a number." << endl;
-			index = 1;
 			cin.clear();
 			cin.ignore(1000, '\n');
 			continue;
 		}
 		switch (index) {
 		case ADD:
-			addOrder();
+			addOrder(&records);
 			break;
 		case SEARCH:
 			searchOrder();
 			break;
 		case VIEW:
-			viewOrder();
+			viewOrder(&records);
+			break;
+		case EDIT:
+			editOrder(&records);
 			break;
 		case DELETE:
-			deleteOrder();
+			deleteOrder(&records);
 			break;
 		case EXIT:
 			cout << "Thank you for using the Tech Gadget Repair Shop system." << endl;
 			cout << "    We look forward to serving you again! \\(^v^)/" << endl;
+			break;
+		case FINALIZE:
+			finalizeOrder(&records/*, Transaction */);
 			break;
 		default:
 			cout << "Error index, Please try again!" << endl;
 			break;
 		}
 		cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+		cin.ignore(numeric_limits<streamsize>::max(), '\n');
 	} while (index != EXIT);
-}
-
-// Add order:
-void addOrder() {
-	cout << "=====Add order=====" << endl;
-}
-
-// Search order:
-void searchOrder() {
-	cout << "=====Search order=====" << endl;
-}
-
-// View Order:
-void viewOrder() {
-	cout << "=====View Order=====" << endl;
-}
-
-// Delete order:
-void deleteOrder() {
-	cout << "=====Delete order=====" << endl;
-}
-
-//temporary test
-void test() {
-	menu();
-}
-int main() {
-	test();
 	return 0;
 }
