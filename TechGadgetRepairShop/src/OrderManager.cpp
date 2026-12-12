@@ -1,36 +1,13 @@
 #include <iostream>
 #include <iomanip>
+#include <limits>
 #include <string>
-#include "Models.h"
+#include "OrderManager.h"
 
 using namespace std;
 
-// Forward declarations from Models.cpp
+// Forward declaration from Models.cpp
 double calculatePrice(string device, string priority, string quality);
-
-class OrderQueue {
-private:
-    OrderNode* front;
-    OrderNode* rear;
-    int nextOrderID;
-
-public:
-    OrderQueue();
-    ~OrderQueue();
-
-    // Queue utility & accessors (also used by Member 3 & Member 4)
-    int getNextID();
-    bool isEmpty();
-    OrderNode* getFront();
-    OrderNode* findOrderByID(int id);
-    bool removeOrderNode(int id, Order& removedOrder);
-
-    // Member 2 Core Features: Add, View, Edit, Cancel
-    void enqueue(Order newOrder);
-    void displayAllOrders();
-    bool editOrder(int id);
-    bool cancelOrder(int id);
-};
 
 // ==========================================
 // CONSTRUCTOR & DESTRUCTOR
@@ -54,16 +31,26 @@ int OrderQueue::getNextID() {
     return nextOrderID++;
 }
 
-bool OrderQueue::isEmpty() {
+bool OrderQueue::isEmpty() const {
     return front == nullptr;
 }
 
-OrderNode* OrderQueue::getFront() {
+int OrderQueue::getCount() const {
+    int count = 0;
+    OrderNode* curr = front;
+    while (curr != nullptr) {
+        count++;
+        curr = curr->next;
+    }
+    return count;
+}
+
+OrderNode* OrderQueue::getFront() const {
     return front;
 }
 
 // Internal traversal helper to locate a node by Order ID
-OrderNode* OrderQueue::findOrderByID(int id) {
+OrderNode* OrderQueue::findOrderByID(int id) const {
     OrderNode* curr = front;
     while (curr != nullptr) {
         if (curr->data.orderID == id) {
@@ -111,7 +98,7 @@ bool OrderQueue::removeOrderNode(int id, Order& removedOrder) {
 }
 
 // ==========================================
-// MEMBER 2 CORE OPERATIONS
+// CORE ORDER OPERATIONS
 // ==========================================
 
 // 1. Add New Order (Enqueue to rear of linked-list queue)
@@ -126,7 +113,7 @@ void OrderQueue::enqueue(Order newOrder) {
 }
 
 // 2. Display All Orders in Queue
-void OrderQueue::displayAllOrders() {
+void OrderQueue::displayAllOrders() const {
     if (isEmpty()) {
         cout << "\n[!] No orders currently in the queue.\n";
         return;
@@ -156,6 +143,20 @@ void OrderQueue::displayAllOrders() {
     cout << "=========================================================================================================\n";
 }
 
+// Display Full Details of a Single Order (used by SearchView)
+void OrderQueue::displaySingleOrder(const Order& order) const {
+    cout << "\n=== ORDER DETAILS ===\n"
+         << "Order ID        : " << order.orderID << "\n"
+         << "Customer Name   : " << order.customerName << "\n"
+         << "Device Type     : " << order.deviceType << "\n"
+         << "Issue           : " << order.issueDesc << "\n"
+         << "Service Priority: " << order.servicePriority << "\n"
+         << "Part Quality    : " << order.partQuality << "\n"
+         << "Estimated Cost  : RM " << fixed << setprecision(2) << order.estimatedCost << "\n"
+         << "Status          : " << order.status << "\n"
+         << "=====================\n";
+}
+
 // 3. Edit Existing Order (Restricted to "Pending" status only)
 bool OrderQueue::editOrder(int id) {
     OrderNode* target = findOrderByID(id);
@@ -172,33 +173,44 @@ bool OrderQueue::editOrder(int id) {
     cout << "\n--- Editing Order #" << id << " (Customer: " << target->data.customerName << ") ---\n";
 
     // Update Service Priority
-    int pChoice;
+    int pChoice = 0;
     cout << "Select New Service Priority:\n"
          << "  1. Standard (+RM0)\n"
          << "  2. Express (+RM50)\n"
          << "  3. Same-Day (+RM100)\n"
          << "Choice: ";
-    cin >> pChoice;
-    if (pChoice == 1) target->data.servicePriority = "Standard";
-    else if (pChoice == 2) target->data.servicePriority = "Express";
-    else if (pChoice == 3) target->data.servicePriority = "Same-Day";
-    else cout << "[!] Invalid choice, keeping previous priority (" << target->data.servicePriority << ").\n";
+    if (!(cin >> pChoice)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "[!] Invalid input, keeping previous priority (" << target->data.servicePriority << ").\n";
+    } else {
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        if (pChoice == 1) target->data.servicePriority = "Standard";
+        else if (pChoice == 2) target->data.servicePriority = "Express";
+        else if (pChoice == 3) target->data.servicePriority = "Same-Day";
+        else cout << "[!] Invalid choice, keeping previous priority (" << target->data.servicePriority << ").\n";
+    }
 
     // Update Part Quality
-    int qChoice;
+    int qChoice = 0;
     cout << "Select New Part Quality:\n"
          << "  1. OEM (+RM80)\n"
          << "  2. Aftermarket (+RM0)\n"
          << "  3. Refurbished (+RM30)\n"
          << "Choice: ";
-    cin >> qChoice;
-    if (qChoice == 1) target->data.partQuality = "OEM";
-    else if (qChoice == 2) target->data.partQuality = "Aftermarket";
-    else if (qChoice == 3) target->data.partQuality = "Refurbished";
-    else cout << "[!] Invalid choice, keeping previous part quality (" << target->data.partQuality << ").\n";
+    if (!(cin >> qChoice)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "[!] Invalid input, keeping previous part quality (" << target->data.partQuality << ").\n";
+    } else {
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        if (qChoice == 1) target->data.partQuality = "OEM";
+        else if (qChoice == 2) target->data.partQuality = "Aftermarket";
+        else if (qChoice == 3) target->data.partQuality = "Refurbished";
+        else cout << "[!] Invalid choice, keeping previous part quality (" << target->data.partQuality << ").\n";
+    }
 
     // Update Issue Description
-    cin.ignore();
     cout << "Enter Updated Issue Description: ";
     getline(cin, target->data.issueDesc);
 
