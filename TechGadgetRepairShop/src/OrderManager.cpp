@@ -6,8 +6,15 @@
 
 using namespace std;
 
+<<<<<<< Updated upstream
 // Forward declaration from Models.cpp
 double calculatePrice(string device, string priority, string quality);
+=======
+// Forward declarations from Models.cpp
+double calculatePrice(string device, string priority, string quality){
+    return 0.0;
+}
+>>>>>>> Stashed changes
 
 // ==========================================
 // CONSTRUCTOR & DESTRUCTOR
