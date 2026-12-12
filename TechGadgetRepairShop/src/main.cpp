@@ -1,6 +1,7 @@
 #include <iostream>
 #include <limits>
 #include <string>
+#include <iomanip>
 #include "Models.h"
 #include "OrderManager.h"
 #include "TransactionManager.h"
@@ -16,8 +17,8 @@ enum MenuOptions{
 	SEARCH,
 	VIEW,
 	EDIT,
-	FINALIZE,
-	DELETE
+	DELETE,
+	FINALIZE
 };
  //device type
 enum DeviceType{
@@ -41,7 +42,8 @@ enum PartQuality{
 // function declarations 
 void menu();
 void addOrder(OrderQueue*);
-void searchOrder();
+void searchOrder(OrderQueue*);
+void displayOrder(OrderNode*);
 void viewOrder(OrderQueue*);
 void editOrder(OrderQueue*);
 void deleteOrder(OrderQueue*);
@@ -181,8 +183,48 @@ void addOrder(OrderQueue* rc) {
 }
 
 // Search order:
-void searchOrder() {
+void searchOrder(OrderQueue* rc) {
 	cout << "======Search order======" << endl;
+	int id = 0;
+	do {
+		cout << "Order ID: ";
+		if (!(cin >> id)){
+			cout << "Invalid input. Please enter a number." << endl;
+			cin.clear();
+			cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			id = 0;
+		}
+		else if (id <= 0) {
+            cout << "Invalid Order ID. Please enter a positive number." << endl;
+        }
+	} while(id <= 0);
+	OrderNode* tem = rc->findOrderByID(id);
+	if (tem == nullptr){
+		cout << "-(Not found)-" << endl;
+	}
+	else {
+		displayOrder(tem);
+	}
+}
+
+// Display order
+void displayOrder(OrderNode* order){
+	cout << "\n=========================================================================================================\n";
+    cout << left << setw(8)  << "Ord ID"
+         << setw(18) << "Customer"
+         << setw(16) << "Device"
+         << setw(12) << "Priority"
+         << setw(14) << "Part Quality"
+         << setw(12) << "Cost (RM)"
+         << "Status\n";
+    cout << "=========================================================================================================\n";
+	cout << left << setw(8)  << order->data.orderID
+		<< setw(18) << order->data.customerName
+		<< setw(16) << order->data.deviceType
+		<< setw(12) << order->data.servicePriority
+		<< setw(14) << order->data.partQuality
+		<< setw(12) << fixed << setprecision(2) << order->data.estimatedCost
+		<< order->data.status << "\n";
 }
 
 // View Order:
@@ -213,7 +255,7 @@ void editOrder(OrderQueue* rc){
 
 // Delete order:
 void deleteOrder(OrderQueue* rc) {
-	cout << "======Delete order======" << endl;
+	cout << "======Cancel order======" << endl;
 	int id = 0;
     do {
         cout << "Order ID: ";
@@ -256,7 +298,7 @@ int main() {
 			addOrder(&records);
 			break;
 		case SEARCH:
-			searchOrder();
+			searchOrder(&records);
 			break;
 		case VIEW:
 			viewOrder(&records);
