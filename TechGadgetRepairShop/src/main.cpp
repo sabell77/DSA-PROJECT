@@ -16,10 +16,12 @@ enum MenuOptions{
 	EXIT = 0,
 	ADD,
 	SEARCH,
-	VIEW,
+	VIEW_ORDERS,
 	EDIT,
 	DELETE,
-	FINALIZE
+	FINALIZE,
+	VIEW_TRANSACTIONS,
+	SUMMARY
 };
  //device type
 enum DeviceType{
@@ -53,7 +55,7 @@ void deleteOrder(OrderQueue*);
 
 // Menu of Tech Gadget Repair Shop
 void menu() {
-	cout << "============================" << endl;
+	cout << endl << "============================" << endl;
 	cout << "  Tech Gadget Repair Shop" << endl;
 	cout << "============================" << endl;
 	cout << "1. Add order" << endl;
@@ -62,7 +64,9 @@ void menu() {
 	cout << "4. Edit order" << endl;
 	cout << "5. Cancel order" << endl;
 	cout << "6. Finalize order" << endl;
-	cout << "0. Exit" << endl;
+	cout << "7. View Transactions" << endl;
+	cout << "8. Summary report" << endl;
+	cout << "0. Exit" << endl << endl;
 }
 
 // Add order:
@@ -296,7 +300,7 @@ int main() {
 		case SEARCH:
 			searchOrder(&records);
 			break;
-		case VIEW:
+		case VIEW_ORDERS:
 			viewOrder(&records);
 			break;
 		case EDIT:
@@ -307,6 +311,12 @@ int main() {
 			break;
 		case FINALIZE:
 			transactions.finalizeOrder(records);
+			break;
+		case VIEW_TRANSACTIONS:
+			viewAllTransactions(transactions.getHead());
+			break;
+		case SUMMARY:
+			summaryReportMenu(transactions);
 			break;
 		case EXIT:
 			cout << "Thank you for using the Tech Gadget Repair Shop system." << endl;
