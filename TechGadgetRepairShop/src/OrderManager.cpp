@@ -13,6 +13,35 @@ double calculatePrice(string device, string priority, string quality);
 // CONSTRUCTOR & DESTRUCTOR
 // ==========================================
 
+double calculatePrice(string device, string priority, string quality) {
+    double price = 0.0;
+
+    // Base price by device type
+    if (device == "Laptop") {
+        price = 150.0;
+    } else if (device == "Smartphone") {
+        price = 100.0;
+    } else if (device == "Tablet") {
+        price = 120.0;
+    }
+
+    // Service priority surcharge
+    if (priority == "Express") {
+        price += 50.0;
+    } else if (priority == "Same-Day") {
+        price += 100.0;
+    }
+
+    // Part quality surcharge
+    if (quality == "OEM") {
+        price += 80.0;
+    } else if (quality == "Refurbished") {
+        price += 30.0;
+    }
+
+    return price;
+}
+
 OrderQueue::OrderQueue() : front(nullptr), rear(nullptr), nextOrderID(1001) {}
 
 OrderQueue::~OrderQueue() {
