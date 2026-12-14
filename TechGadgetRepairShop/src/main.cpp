@@ -47,7 +47,6 @@ void displayOrder(OrderNode*);
 void viewOrder(OrderQueue*);
 void editOrder(OrderQueue*);
 void deleteOrder(OrderQueue*);
-void finalizeOrder(OrderQueue*);
 
 // Function definitions:
 
@@ -273,13 +272,9 @@ void deleteOrder(OrderQueue* rc) {
 	rc->cancelOrder(id);
 }
 
-// Finalize order:
-void finalizeOrder(OrderQueue* rc){
-	cout << "======Finalize order======" << endl;
-}
-
 int main() {
 	OrderQueue records;
+	TransactionManager transactions;
 	int index = 1;
 	do {
 		menu();
@@ -314,7 +309,7 @@ int main() {
 			cout << "    We look forward to serving you again! \\(^v^)/" << endl;
 			break;
 		case FINALIZE:
-			finalizeOrder(&records/*, Transaction */);
+			transactions.finalizeOrder(records);
 			break;
 		default:
 			cout << "Error index, Please try again!" << endl;
