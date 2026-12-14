@@ -3,20 +3,6 @@
 #include <algorithm>
 #include "../include/SearchView.h"
 
-OrderNode* linearSearch(OrderNode* head, int orderID) {
-    OrderNode* current = head;
-
-    while (current != nullptr) {
-        if (current->data.orderID == orderID) {
-            return current;
-        }
-
-        current = current->next;
-    }
-
-    return nullptr;
-}
-
 void viewAllTransactions(TransactionNode* head) {
     TransactionNode* current = head;
 
