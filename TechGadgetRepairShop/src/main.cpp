@@ -305,12 +305,12 @@ int main() {
 		case DELETE:
 			deleteOrder(&records);
 			break;
+		case FINALIZE:
+			transactions.finalizeOrder(records);
+			break;
 		case EXIT:
 			cout << "Thank you for using the Tech Gadget Repair Shop system." << endl;
 			cout << "    We look forward to serving you again! \\(^v^)/" << endl;
-			break;
-		case FINALIZE:
-			transactions.finalizeOrder(records);
 			break;
 		default:
 			cout << "Error index, Please try again!" << endl;
