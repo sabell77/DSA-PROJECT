@@ -1,4 +1,5 @@
 #pragma once
+#include<string>
 
 // Order structure to hold order data
 struct Order {
