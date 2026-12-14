@@ -6,9 +6,6 @@
 
 using namespace std;
 
-// Forward declaration from Models.cpp
-double calculatePrice(string device, string priority, string quality);
-
 // ==========================================
 // CONSTRUCTOR & DESTRUCTOR
 // ==========================================
