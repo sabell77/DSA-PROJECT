@@ -9,6 +9,7 @@
 #include "ReportSorting.h"
 
 using namespace std;
+double calculatePrice(string device, string priority, string quality);
 
 // Menu options
 enum MenuOptions{
