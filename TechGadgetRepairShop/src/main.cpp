@@ -2,14 +2,12 @@
 #include <limits>
 #include <string>
 #include <iomanip>
-#include "Models.h"
-#include "OrderManager.h"
-#include "TransactionManager.h"
-#include "SearchView.h"
-#include "ReportSorting.h"
-
+#include "../include/Models.h"
+#include "../include/OrderManager.h"
+#include "../include/TransactionManager.h"
+#include "../include/SearchView.h"
+#include "../include/ReportSorting.h"
 using namespace std;
-double calculatePrice(string device, string priority, string quality);
 
 // Menu options
 enum MenuOptions{
@@ -32,7 +30,7 @@ enum DeviceType{
  //servide priority
 enum ServicePriority{
 	STANDARD = 1,
-	EXPRESS, 
+	EXPRESS,
 	SAME_DAY
 };
  //part quality
@@ -42,7 +40,7 @@ enum PartQuality{
 	REFURBISHED
 };
 
-// function declarations 
+// function declarations
 void menu();
 void addOrder(OrderQueue*);
 void searchOrder(OrderQueue*);
@@ -76,7 +74,7 @@ void addOrder(OrderQueue* rc) {
 	cout << "======Add order======" << endl;
 	order.orderID = rc->getNextID();
 	cout << "Order ID: " << order.orderID << endl;
-	
+
 	 // Clear the leftover Enter key
 	cin.ignore(numeric_limits<streamsize>::max(), '\n');
 	cout << "Customer Name: ";
@@ -286,7 +284,7 @@ int main() {
 		cout << "Choose your choice:" << endl;
 		cout << "-> ";
 		cin >> index;
-		// check index to avoid special characters and alphabet 
+		// check index to avoid special characters and alphabet
 		if (cin.fail()) {
 			cout << "Invalid input. Please enter a number." << endl;
 			cin.clear();
